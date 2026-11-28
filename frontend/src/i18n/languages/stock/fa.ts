@@ -260,7 +260,6 @@ export const stockFa = {
   overstock: "موجودی بیش از حد",
 
   // Expiry status
-  expired: "منقضی شده",
   expiringSoon: "به زودی منقضی میشود",
   fresh: "تازه",
 
@@ -283,7 +282,6 @@ export const stockFa = {
   expiring: "در حال انقضا",
   expiringItems: "اقلام در حال انقضا",
   expiredItems: "اقلام منقضی شده",
-  lowStockItems: "اقلام با موجودی کم",
   outOfStockItems: "اقلام تمام شده",
   expireWithinDays: "انقضا در",
   

@@ -260,7 +260,6 @@ export const stockPs = {
   overstock: "ډیره ذخیره",
 
   // Expiry status
-  expired: "ختم شوی",
   expiringSoon: "ژر ختمیږي",
   fresh: "تازه",
 
@@ -283,7 +282,6 @@ export const stockPs = {
   expiring: "ختمیدونکي",
   expiringItems: "ختمیدونکي توکي",
   expiredItems: "ختم شوي توکي",
-  lowStockItems: "د لږې ذخیرې توکي",
   outOfStockItems: "ختم شوي توکي",
   expireWithinDays: "په دې ورځو کې ختمیږي",
   

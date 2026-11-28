@@ -89,7 +89,6 @@ export const productsEn = {
   productNotFound: "Product Not Found",
   backToProducts: "Back to Products",
   noCategoryAssigned: "No category assigned",
-  categoryName: "Category Name",
   quickActions: "Quick Actions",
   createNewProduct: "Create a new product",
   updateProductInfo: "Update product information",

@@ -105,7 +105,6 @@ export const productsPs = {
   productNotFound: "محصول ونه موندل شو",
   backToProducts: "محصولاتو ته بیرته",
   noCategoryAssigned: "هیڅ کټګوري ټاکل شوې نده",
-  categoryName: "د کټګورۍ نوم",
   quickActions: "ګړندي عملونه",
   createNewProduct: "نوی محصول جوړ کړئ",
   updateProductInfo: "د محصول معلومات تازه کړئ",

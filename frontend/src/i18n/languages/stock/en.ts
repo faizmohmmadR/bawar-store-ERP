@@ -169,18 +169,6 @@ export const stockEn = {
   // Main titles
   title: "Stock Management",
   reportTitle: "Stock Report",
-  reportHint: "Stock value, net good value after expired lots, and period damage/expiry losses",
-  netValue: "Net value",
-  netValueHint: "Stock value minus expired lots still on hand",
-  valueBridge: "Value bridge",
-  expiredOnHand: "Expired on hand",
-  expiredStillOnHand: "Still on hand",
-  expired: "Expired",
-  expiryDate: "Expiry",
-  periodExpiryLoss: "Expiry loss",
-  expiryRecords: "write-offs in period",
-  periodWriteoffsHint: "Period write-offs (already removed from stock)",
-  noExpiredStock: "No expired stock on hand",
   reportLoadError: "Could not load the stock report.",
   reportPositionSection: "Stock position",
   reportPositionHint: "Current on-hand value by condition (AFN)",
@@ -284,7 +272,6 @@ export const stockEn = {
   expiresToday: "Expires today",
   expiredDaysAgo: "Expired {{n}}d ago",
   expiringWithin: "Expiring within",
-  available: "Available",
   color: "Color",
   enterColor: "Enter color",
   cartonAmount: "Carton (کارتن)",
@@ -316,7 +303,6 @@ export const stockEn = {
   overstock: "Overstock",
 
   // Expiry status
-  expired: "Expired",
   expiringSoon: "Expiring Soon",
   fresh: "Fresh",
 
@@ -349,7 +335,6 @@ export const stockEn = {
   // Tab titles
   allStock: "All Stock",
   allStockItems: "All Stock Items",
-  expiring: "Expiring",
   expiringItems: "Expiring Items",
   expiredItems: "Expired Items",
   lowStockItems: "Low Stock Items",
@@ -358,13 +343,11 @@ export const stockEn = {
   
   // Status and metrics
   expiryStatus: "Expiry Status",
-  totalValue: "Total Value",
   profitPerUnit: "Profit per Unit",
   daysUntilExpiry: "Days Until Expiry",
   daysOverdue: "days overdue",
   stockMetrics: "Stock Metrics",
   stockTurnover: "Stock Turnover",
-  reorderLevel: "Reorder Level",
   averageCost: "Average Cost",
   systemInformation: "System Information",
   attentionRequired: "Attention Required",
@@ -415,7 +398,6 @@ export const stockEn = {
   noExpiry: "No expiry",
   critical: "Critical",
   onHand: "on hand",
-  unitCost: "Unit Cost",
   loadingLowStocks: "Loading low stocks...",
   noExpiringStocks: "No expiring stocks",
   noStockItemsExpiringInPeriod: "No stock items are expiring within the selected period",
@@ -441,8 +423,6 @@ export const stockEn = {
     "Enable Track expiry on products and receive purchases with expiry dates to see lots here.",
   withinDays: "Within days",
   qtyExceedsAvailable: "Quantity exceeds available stock",
-  purchase: "Purchase",
-  expired: "Expired",
   writeOffHint:
     "Removes quantity from warehouse inventory and posts a stock-adjustment expense. Use at main for expired or damaged goods (including items returned from branches).",
   writeOffNotesPlaceholder: "Optional reason for write-off…",

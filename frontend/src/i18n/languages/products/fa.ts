@@ -105,7 +105,6 @@ export const productsFa = {
   productNotFound: "محصول یافت نشد",
   backToProducts: "بازگشت به محصولات",
   noCategoryAssigned: "هیچ دسته‌بندی تعیین نشده",
-  categoryName: "نام دسته‌بندی",
   quickActions: "عملیات سریع",
   createNewProduct: "ایجاد محصول جدید",
   updateProductInfo: "به‌روزرسانی معلومات محصول",
