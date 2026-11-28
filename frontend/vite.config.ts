@@ -15,7 +15,11 @@ export default defineConfig(({ mode, command }) => {
     apiOrigin = apiUrl.origin;
   }
 
+  // Production builds are copied into Django static/frontend (see scripts/copy-to-django.mjs).
+  const djangoStaticBase = '/static/frontend/';
+
   return {
+    base: command === 'build' ? djangoStaticBase : '/',
     server: {
       host: "::",
       port: 8080,

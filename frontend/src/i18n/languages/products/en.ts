@@ -131,6 +131,20 @@ export const productsEn = {
   trackExpiry: "Track expiry",
   reorderLevel: "Reorder level (base)",
   reorderLevelHint: "Notify when on-hand stock (base units) falls to this level or below. 0 = off.",
+  stockLevelsHelpTitle: "What are Reorder level and Min stock?",
+  stockLevelsHelpReorder:
+    "Reorder level = yellow warning. Stock is getting low — order soon. Example: rice Reorder = 50 kg.",
+  stockLevelsHelpMin:
+    "Min stock = red warning. Almost empty — urgent. Example: rice Min stock = 10 kg.",
+  stockLevelsHelpRule:
+    "Reorder should be higher than (or equal to) Min stock. Use 0 to turn either alert off. If you want only one alert, set Reorder and leave Min stock = 0.",
+  flagsHelpTitle: "How to use Track expiry, Track batch, and Var wt",
+  flagsHelpExpiry:
+    "Track expiry: turn ON for food/medicine that expires. On purchase you must enter Expiry date. Sales use older lots first (FEFO). See Stock → Expiring stock.",
+  flagsHelpBatch:
+    "Track batch / lot: turn ON only if you need supplier batch codes. For a normal supermarket, leave OFF — the system still tracks expiry lots automatically when Track expiry is on.",
+  flagsHelpVarWt:
+    "Var wt (on a unit row): turn ON when that unit is sold/bought by real weight, not a fixed size. Example: cheese “piece” may be 0.87 kg or 1.12 kg — you enter the actual kg on the purchase/sale line. Leave OFF for fixed packs (1 carton = 12 bottles).",
   baseUnits: "base",
   flags: "Flags",
   noPackagings: "No packaging units configured",

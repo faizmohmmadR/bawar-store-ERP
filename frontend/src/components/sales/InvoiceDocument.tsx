@@ -73,7 +73,7 @@ export function InvoiceDocument({
             <div className="invoice-brand">
               <div className="invoice-logo">
                 <img
-                  src="/logo/logo.png"
+                  src={`${import.meta.env.BASE_URL}logo/logo.png`}
                   alt="Logo"
                   className="invoice-logo-img"
                   onError={(e) => {

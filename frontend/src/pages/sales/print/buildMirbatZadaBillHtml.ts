@@ -108,7 +108,7 @@ export function buildMirbatZadaBillHtml(opts: {
     sale,
     labels,
     calendar = getStoredCalendarSystem(),
-    logoUrl = `${window.location.origin}/logo/logo.png`,
+    logoUrl = `${window.location.origin}${import.meta.env.BASE_URL}logo/logo.png`,
   } = opts;
 
   const displayLabels = sale.vendor ? { ...labels,

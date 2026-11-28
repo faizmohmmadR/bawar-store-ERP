@@ -18,7 +18,8 @@ export async function setupServiceWorker(): Promise<void> {
   }
 
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {
+    const swUrl = `${import.meta.env.BASE_URL}sw.js`;
+    navigator.serviceWorker.register(swUrl).catch(() => {
       // App works without offline support.
     });
   });

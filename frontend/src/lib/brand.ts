@@ -8,8 +8,8 @@ export const BRAND = {
   description:
     'Comprehensive super store management for inventory, sales, purchases, and retail operations',
   location: 'Afghanistan',
-  /** Canonical logo path (public/logo/logo.png) */
-  logo: '/logo/logo.png',
+  /** Canonical logo path (respects Vite base, e.g. /static/frontend/ in Django builds) */
+  logo: `${import.meta.env.BASE_URL}logo/logo.png`,
   facebook: '',
   website: '',
   colors: {

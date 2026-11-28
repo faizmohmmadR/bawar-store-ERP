@@ -93,7 +93,9 @@ ROOT_URLCONF = "backend.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [
+            BASE_DIR / "templates",
+        ],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -199,6 +201,11 @@ STATIC_URL = config(
     "STATIC_URL",
     default="/static/"
 )
+
+# Project-level static (includes frontend build at static/frontend after npm run build).
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
 
 STATIC_ROOT = os.path.join(
     BASE_DIR,

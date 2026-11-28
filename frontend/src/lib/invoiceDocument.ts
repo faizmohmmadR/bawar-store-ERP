@@ -554,7 +554,7 @@ export const buildInvoiceHtml = ({
       <header class="invoice-header">
         <div class="invoice-brand">
           <div class="invoice-logo">
-            <img src="/logo/logo.png" alt="Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <img src="${import.meta.env.BASE_URL}logo/logo.png" alt="Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="invoice-logo-fallback" style="display:none;">${escapeHtml(appTitle.charAt(0))}</div>
           </div>
           <div class="invoice-company">

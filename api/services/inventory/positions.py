@@ -25,6 +25,18 @@ def aggregate_balance_positions(queryset):
     for balance in balances:
         grouped[(balance.product_id, balance.warehouse_id)].append(balance)
 
+    def _alert_rank(on_hand: Decimal, product) -> int:
+        """Lower = show first: out → critical → reorder → ok."""
+        reorder = d(getattr(product, 'reorder_level', 0) or 0)
+        minimum = d(getattr(product, 'min_stock_level', 0) or 0)
+        if on_hand <= 0:
+            return 0
+        if minimum > 0 and on_hand <= minimum:
+            return 1
+        if reorder > 0 and on_hand <= reorder:
+            return 2
+        return 3
+
     positions = []
     for (product_id, warehouse_id), rows in grouped.items():
         product = rows[0].product
@@ -53,9 +65,13 @@ def aggregate_balance_positions(queryset):
             'product_obj': product,
             'warehouse_obj': warehouse,
             'packaging_breakdown': packaging_breakdown(on_hand, packs),
+            'alert_rank': _alert_rank(on_hand, product),
         })
 
-    positions.sort(key=lambda p: (p['product_obj'].name or '').lower())
+    # Low / critical / empty stock first (when reorder or min stock is active), then name.
+    positions.sort(
+        key=lambda p: (p['alert_rank'], (p['product_obj'].name or '').lower()),
+    )
     return positions
 
 

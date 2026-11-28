@@ -17,6 +17,7 @@ import { useRedirectOnSuccess } from '@/hooks/useRedirectOnSuccess';
 import { ProductImageField } from './ProductImageField';
 import { ProductPackagingEditor } from '@/components/products/ProductPackagingEditor';
 import { ProductCategorySelect } from '@/components/products/ProductCategorySelect';
+import { StockLevelsHelp } from '@/components/products/StockLevelsHelp';
 import {
   createProductFormSchema,
   defaultProductFormValues,
@@ -304,6 +305,8 @@ const EditProduct = () => {
           <FormPageSection title={t('products.packagingUnits', 'Packaging / units')}>
             <ProductPackagingEditor control={form.control} setValue={form.setValue} />
           </FormPageSection>
+
+          <StockLevelsHelp />
 
           <FormActions
             loading={loading}

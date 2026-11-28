@@ -1,8 +1,12 @@
-const CACHE_NAME = 'mbz-erp-v2';
-const STATIC_ASSETS = ['/logo.jpeg', '/manifest.webmanifest'];
+const CACHE_NAME = 'bawar-erp-v3';
+const STATIC_ASSETS = [
+  new URL('logo/logo.png', self.location.href).pathname,
+  new URL('manifest.webmanifest', self.location.href).pathname,
+];
 
 function shouldBypass(url) {
   if (url.pathname.startsWith('/api')) return true;
+  if (url.pathname.startsWith('/media')) return true;
   if (url.pathname.startsWith('/@')) return true;
   if (url.pathname.startsWith('/src/')) return true;
   if (url.pathname.includes('node_modules')) return true;
@@ -12,7 +16,7 @@ function shouldBypass(url) {
 
 function isImmutableAsset(url) {
   return (
-    url.pathname.startsWith('/assets/') &&
+    url.pathname.includes('/assets/') &&
     /\.[a-zA-Z0-9_-]{8,}\.(js|css|woff2?|png|jpe?g|svg|webp|gif)$/i.test(url.pathname)
   );
 }
@@ -37,13 +41,13 @@ async function networkFirst(request) {
   } catch {
     const cached = await caches.match(request);
     if (cached) return cached;
-    return caches.match('/index.html');
+    return caches.match('/');
   }
 }
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS)),
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS).catch(() => undefined)),
   );
   self.skipWaiting();
 });
