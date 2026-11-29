@@ -9,7 +9,6 @@ from api.services.inventory.display import packaging_breakdown
 
 class InventoryBalanceSerializer(DataRootSerializer):
     product_details = serializers.SerializerMethodField()
-    warehouse_name = serializers.CharField(source='warehouse.name', read_only=True)
     quantity_available = serializers.DecimalField(
         max_digits=18, decimal_places=6, read_only=True,
     )
@@ -24,7 +23,7 @@ class InventoryBalanceSerializer(DataRootSerializer):
 
     class Meta:
         model = InventoryBalance
-        fields = '__all__'
+        exclude = ['warehouse']
 
     def get_product_details(self, obj):
         return serialize_product(obj.product, self.context.get('request'))
@@ -98,12 +97,11 @@ class InventoryBalanceSerializer(DataRootSerializer):
 
 class StockMovementSerializer(DataRootSerializer):
     product_name = serializers.CharField(source='product.name', read_only=True)
-    warehouse_name = serializers.CharField(source='warehouse.name', read_only=True)
     packaging_name = serializers.CharField(source='packaging.name', read_only=True, default=None)
     lot_number = serializers.CharField(source='lot.lot_number', read_only=True, default=None)
     expiry_date = serializers.DateField(source='lot.expiry_date', read_only=True, default=None)
 
     class Meta:
         model = StockMovement
-        fields = '__all__'
-        read_only_fields = [f.name for f in StockMovement._meta.fields]
+        exclude = ['warehouse']
+        read_only_fields = [f.name for f in StockMovement._meta.fields if f.name != 'warehouse']

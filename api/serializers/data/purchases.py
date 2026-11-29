@@ -52,7 +52,6 @@ class PurchaseSerializer(DataRootSerializer):
     items = PurchaseItemSerializer(many=True, required=False)
     landed_costs = PurchaseLandedCostSerializer(many=True, required=False)
     vendor_name = serializers.CharField(source='vendor.name', read_only=True)
-    warehouse_name = serializers.CharField(source='warehouse.name', read_only=True)
     vendor_details = serializers.SerializerMethodField()
     currency_details = serializers.SerializerMethodField()
     remaining_amount = serializers.SerializerMethodField()
@@ -60,7 +59,7 @@ class PurchaseSerializer(DataRootSerializer):
 
     class Meta:
         model = Purchase
-        fields = '__all__'
+        exclude = ['warehouse']
         read_only_fields = [
             'id', 'invoice_number', 'total_amount', 'total_amount_base',
             'created_at', 'updated_at', 'deleted_at', 'deleted_by',
@@ -93,8 +92,8 @@ class PurchaseSerializer(DataRootSerializer):
 
     def validate(self, attrs):
         attrs = super().validate(attrs)
-        if not attrs.get('warehouse') and not (self.instance and self.instance.warehouse_id):
-            attrs['warehouse'] = get_default_warehouse()
+        # Single inventory location — ignore any client warehouse.
+        attrs['warehouse'] = get_default_warehouse()
         attrs = self._ensure_exchange_rate(attrs)
         return attrs
 

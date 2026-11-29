@@ -1,7 +1,5 @@
 export const stockEn = {
-    manageInventoryBalances: 'On-hand balances by product and warehouse (base units)',
-    warehouse: 'Warehouse',
-    allWarehouses: 'All warehouses',
+    manageInventoryBalances: 'On-hand balances by product (base units)',
     allProducts: 'All products',
     baseOnHand: 'On hand (base)',
     available: 'Available',

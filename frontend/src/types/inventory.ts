@@ -8,8 +8,6 @@ export type PackagingBreakdownRow = {
 export type InventoryBalance = {
   id: number;
   product: number;
-  warehouse: number;
-  warehouse_name?: string;
   lot?: number | null;
   lot_number?: string | null;
   expiry_date?: string | null;
@@ -57,8 +55,6 @@ export type StockMovement = {
   id: number;
   product: number;
   product_name?: string;
-  warehouse: number;
-  warehouse_name?: string;
   packaging?: number | null;
   packaging_name?: string | null;
   lot?: number | null;

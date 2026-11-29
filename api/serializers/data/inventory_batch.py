@@ -27,7 +27,6 @@ class SaleBatchAllocationSerializer(DataRootSerializer):
 
 class StockAdjustmentSerializer(DataRootSerializer):
     product_name = serializers.CharField(source='product.name', read_only=True, default=None)
-    warehouse_name = serializers.CharField(source='warehouse.name', read_only=True, default=None)
     adjusted_by_name = serializers.SerializerMethodField()
     batch_number = serializers.CharField(
         source='inventory_batch.batch_number', read_only=True, default=None,
@@ -39,7 +38,7 @@ class StockAdjustmentSerializer(DataRootSerializer):
 
     class Meta:
         model = StockAdjustment
-        fields = '__all__'
+        exclude = ['warehouse']
 
     def get_adjusted_by_name(self, obj):
         user = getattr(obj, 'adjusted_by', None)
@@ -63,7 +62,6 @@ class StockAdjustmentCreateSerializer(StockAdjustmentSerializer):
 
 class RecordDamagedStockSerializer(serializers.Serializer):
     product = serializers.IntegerField()
-    warehouse = serializers.IntegerField(required=False, allow_null=True)
     packaging = serializers.IntegerField(required=False, allow_null=True)
     quantity = serializers.DecimalField(
         max_digits=18, decimal_places=6, required=False, allow_null=True,
@@ -85,7 +83,6 @@ class RecordDamagedStockSerializer(serializers.Serializer):
 
 class RecordExpiredStockSerializer(serializers.Serializer):
     product = serializers.IntegerField()
-    warehouse = serializers.IntegerField(required=False, allow_null=True)
     packaging = serializers.IntegerField(required=False, allow_null=True)
     lot = serializers.IntegerField(required=False, allow_null=True)
     quantity = serializers.DecimalField(

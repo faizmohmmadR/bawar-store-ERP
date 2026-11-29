@@ -80,7 +80,6 @@ export const PERMISSION_CATALOG: PermissionGroupDef[] = [
       },
       { id: 'products', labelKey: 'core.navigation.products', actions: crud('products') },
       { id: 'purchases', labelKey: 'core.navigation.purchases', actions: crud('purchases') },
-      { id: 'warehouses', labelKey: 'user.permissionModules.warehouses', actions: crud('warehouses') },
       { id: 'uom', labelKey: 'user.permissionModules.uom', actions: crud('uom') },
       { id: 'equipment', labelKey: 'core.navigation.equipment', actions: crud('equipment') },
     ],

@@ -74,7 +74,7 @@ class SalesSerializer(DataRootSerializer):
 
     class Meta:
         model = Sales
-        fields = '__all__'
+        exclude = ['warehouse']
         read_only_fields = [
             'id', 'invoice_number', 'created_at', 'updated_at', 'deleted_at', 'deleted_by',
         ]
@@ -97,8 +97,8 @@ class SalesSerializer(DataRootSerializer):
 
     def validate(self, attrs):
         attrs = super().validate(attrs)
-        if not attrs.get('warehouse') and not (self.instance and self.instance.warehouse_id):
-            attrs['warehouse'] = get_default_warehouse()
+        # Single inventory location — ignore any client warehouse.
+        attrs['warehouse'] = get_default_warehouse()
         return attrs
 
     @transaction.atomic

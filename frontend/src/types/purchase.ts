@@ -48,8 +48,6 @@ export type Purchase = {
   bill_number?: string | null;
   vendor: number;
   vendor_name?: string;
-  warehouse: number;
-  warehouse_name?: string;
   purchase_date: string;
   status: 'draft' | 'pending' | 'received' | 'cancelled' | string;
   transaction_type?: 'paid' | 'free';

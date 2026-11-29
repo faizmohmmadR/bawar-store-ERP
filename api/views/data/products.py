@@ -47,9 +47,6 @@ class ProductViewSet(DataRootViewSet):
     def get_queryset(self):
         qs = super().get_queryset()
         balance_qs = InventoryBalance.objects.filter(product_id=OuterRef('pk'))
-        warehouse = self.request.query_params.get('warehouse')
-        if warehouse:
-            balance_qs = balance_qs.filter(warehouse_id=warehouse)
         stock_sub = (
             balance_qs.values('product_id')
             .annotate(total=Sum('quantity_on_hand'))

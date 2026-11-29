@@ -334,18 +334,16 @@ const StockReportPage = () => {
                     <TableHeader>
                       <TableRow className="hover:bg-transparent">
                         <TableHead>{t('stock.product', 'Product')}</TableHead>
-                        <TableHead>{t('stock.warehouse', 'Warehouse')}</TableHead>
                         <TableHead className="text-end">{t('stock.baseOnHand', 'On hand')}</TableHead>
                         <TableHead className="text-end">{t('stock.onHandValue', 'Value')}</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {topByValue.map((row) => (
-                        <TableRow key={`top-${row.product_id}-${row.warehouse}`}>
+                        <TableRow key={`top-${row.product_id}`}>
                           <TableCell className="font-medium max-w-[12rem] truncate" title={row.product || ''}>
                             {row.product || '—'}
                           </TableCell>
-                          <TableCell className="text-muted-foreground">{row.warehouse || '—'}</TableCell>
                           <TableCell className="text-end tabular-nums">
                             <ReportNumber value={Number(row.on_hand) || 0} />
                           </TableCell>
@@ -380,18 +378,16 @@ const StockReportPage = () => {
                     <TableHeader>
                       <TableRow className="hover:bg-transparent">
                         <TableHead>{t('stock.product', 'Product')}</TableHead>
-                        <TableHead>{t('stock.warehouse', 'Warehouse')}</TableHead>
                         <TableHead className="text-end">{t('stock.baseOnHand', 'On hand')}</TableHead>
                         <TableHead className="text-end">{t('common.status', 'Status')}</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {lowStock.map((row) => (
-                        <TableRow key={`low-${row.product_id}-${row.warehouse}`}>
+                        <TableRow key={`low-${row.product_id}`}>
                           <TableCell className="font-medium max-w-[12rem] truncate" title={row.product || ''}>
                             {row.product || '—'}
                           </TableCell>
-                          <TableCell className="text-muted-foreground">{row.warehouse || '—'}</TableCell>
                           <TableCell className="text-end tabular-nums">
                             <ReportNumber value={Number(row.on_hand) || 0} />
                           </TableCell>
@@ -486,17 +482,19 @@ const StockReportPage = () => {
                     </TableHeader>
                     <TableBody>
                       {expiredOnHand.map((row) => (
-                        <TableRow key={`exp-${row.product_id}-${row.warehouse}-${row.lot_number}`}>
+                        <TableRow key={`exp-${row.product_id}-${row.lot_number}`}>
                           <TableCell className="min-w-0">
                             <div className="font-medium truncate max-w-[12rem]" title={row.product || ''}>
                               {row.product || '—'}
                             </div>
-                            <div className="text-xs text-muted-foreground">
-                              {row.warehouse || '—'}
-                              {row.days_expired
-                                ? ` · ${t('stock.expiredDaysAgo', 'Expired {{n}}d ago').replace('{{n}}', String(row.days_expired))}`
-                                : null}
-                            </div>
+                            {row.days_expired ? (
+                              <div className="text-xs text-muted-foreground">
+                                {t('stock.expiredDaysAgo', 'Expired {{n}}d ago').replace(
+                                  '{{n}}',
+                                  String(row.days_expired),
+                                )}
+                              </div>
+                            ) : null}
                           </TableCell>
                           <TableCell>
                             <ListDate value={row.expiry_date} />

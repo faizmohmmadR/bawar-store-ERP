@@ -40,7 +40,6 @@ const AddDamagedStock = () => {
     () =>
       z.object({
         product: z.string().min(1, t('stock.validation.product', 'Product is required')),
-        warehouse: z.string().optional(),
         packaging: z.string().optional(),
         quantity: z
           .string()
@@ -56,7 +55,6 @@ const AddDamagedStock = () => {
     resolver: zodResolver(schema),
     defaultValues: {
       product: '',
-      warehouse: '',
       packaging: '',
       quantity: '',
       reason: '',
@@ -95,7 +93,6 @@ const AddDamagedStock = () => {
   const onSubmit = (data: z.infer<typeof schema>) => {
     handleAdd({
       product: Number(data.product),
-      ...(data.warehouse ? { warehouse: Number(data.warehouse) } : {}),
       ...(data.packaging ? { packaging: Number(data.packaging) } : {}),
       quantity: data.quantity,
       reason: data.reason?.trim() || '',
@@ -145,32 +142,6 @@ const AddDamagedStock = () => {
               )}
             />
 
-            <FormField
-              control={form.control}
-              name="warehouse"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{t('stock.warehouse', 'Warehouse')}</FormLabel>
-                  <FormControl>
-                    <Autocomplete
-                      endpoint="warehouses"
-                      getOptionLabel={(w) => w.name}
-                      getOptionValue={(w) => w.id.toString()}
-                      value={field.value || ''}
-                      onChange={(value) => field.onChange(value?.toString() || '')}
-                      placeholder={t('stock.selectWarehouse', 'Select warehouse (default if empty)')}
-                    />
-                  </FormControl>
-                  <FormDescription>
-                    {t(
-                      'stock.damagedWarehouseHint',
-                      'Leave empty to use the default warehouse.',
-                    )}
-                  </FormDescription>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
           </FormPageFields>
 
           <FormPageFields>

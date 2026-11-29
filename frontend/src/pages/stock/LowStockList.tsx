@@ -51,12 +51,6 @@ const LowStockList = () => {
       ),
     },
     {
-      key: 'warehouse_name',
-      title: t('stock.warehouse', 'Warehouse'),
-      width: '9rem',
-      render: (value) => value || '—',
-    },
-    {
       key: 'quantity_on_hand',
       title: t('stock.baseOnHand', 'On hand (base)'),
       width: '9rem',

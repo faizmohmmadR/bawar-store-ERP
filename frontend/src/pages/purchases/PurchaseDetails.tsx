@@ -76,7 +76,6 @@ const PurchaseDetails = () => {
 
   const metadata = [
     { label: t('purchases.billNumber', 'Bill #'), value: purchase.bill_number || '—' },
-    { label: t('purchases.warehouse', 'Warehouse'), value: purchase.warehouse_name || '—' },
     { label: t('purchases.purchaseDate', 'Purchase date'), value: <ListDate value={purchase.purchase_date} /> },
     { label: t('purchases.currency', 'Currency'), value: currencyCode },
   ];

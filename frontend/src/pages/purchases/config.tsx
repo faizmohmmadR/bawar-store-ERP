@@ -37,13 +37,6 @@ export function usePurchaseConfig(): CrudConfig {
           required: true,
         },
         {
-          name: 'warehouse',
-          label: t('purchases.warehouse', 'Warehouse'),
-          type: 'autocomplete',
-          endpoint: 'warehouses',
-          required: true,
-        },
-        {
           name: 'purchase_date',
           label: t('purchases.purchaseDate', 'Purchase date'),
           type: 'datetime-local',
@@ -92,17 +85,6 @@ export function usePurchaseConfig(): CrudConfig {
           title: t('vendors.vendor', 'Vendor'),
           width: '10rem',
           className: 'max-w-[10rem]',
-          render: (value) => (
-            <span className="block truncate" title={value?.name || '—'}>
-              {value?.name || '—'}
-            </span>
-          ),
-        },
-        {
-          key: 'warehouse_details',
-          title: t('purchases.warehouse', 'Warehouse'),
-          width: '8rem',
-          className: 'max-w-[8rem]',
           render: (value) => (
             <span className="block truncate" title={value?.name || '—'}>
               {value?.name || '—'}

@@ -10,7 +10,7 @@ from api.serializers.data.inventory_ledger import (
     StockMovementSerializer,
 )
 from api.serializers.data.products import serialize_product
-from api.services.inventory.engine import adjust_stock, get_default_warehouse, open_package, transfer_stock
+from api.services.inventory.engine import adjust_stock, get_default_warehouse, open_package
 from api.services.inventory.positions import aggregate_balance_positions, serialize_position
 from api.services.pricing import resolve_price
 from api.views.data.base import DataRootViewSet
@@ -31,11 +31,11 @@ class InventoryBalanceViewSet(DataRootViewSet):
         'product__packagings__barcode',
         'lot__lot_number',
     ]
-    filterset_fields = ['product', 'warehouse', 'lot']
+    filterset_fields = ['product', 'lot']
 
     def list(self, request, *args, **kwargs):
         """
-        Default: one row per product × warehouse (lots collapsed).
+        Default: one row per product (lots collapsed).
         Pass aggregate=false to see raw lot-level balances.
         """
         aggregate = str(request.query_params.get('aggregate', 'true')).lower() not in {
@@ -57,11 +57,10 @@ class InventoryBalanceViewSet(DataRootViewSet):
 
     @action(detail=True, methods=['get'], url_path='position')
     def position(self, request, pk=None):
-        """Aggregated product×warehouse position for a balance id (includes lot rows)."""
+        """Aggregated product position for a balance id (includes lot rows)."""
         balance = self.get_object()
         qs = InventoryBalance.objects.filter(
             product_id=balance.product_id,
-            warehouse_id=balance.warehouse_id,
         ).select_related('product', 'warehouse', 'lot')
         positions = aggregate_balance_positions(qs)
         if not positions:
@@ -81,11 +80,7 @@ class InventoryBalanceViewSet(DataRootViewSet):
 
     @action(detail=False, methods=['get'], url_path='expiring')
     def expiring(self, request):
-        """
-        Lot balances that are expired or expiring within N days.
-
-        Query: days (default 30), warehouse (optional).
-        """
+        """Lot balances that are expired or expiring within N days. Query: days (default 30)."""
         from django.utils import timezone
         from datetime import timedelta
 
@@ -107,9 +102,6 @@ class InventoryBalanceViewSet(DataRootViewSet):
             .select_related('product', 'warehouse', 'lot')
             .order_by('lot__expiry_date', 'product__name')
         )
-        warehouse = request.query_params.get('warehouse')
-        if warehouse:
-            qs = qs.filter(warehouse_id=warehouse)
 
         page = self.paginate_queryset(qs)
         ser = InventoryBalanceSerializer(
@@ -132,17 +124,15 @@ class StockMovementViewSet(DataRootViewSet):
     serializer_class = StockMovementSerializer
     http_method_names = ['get', 'head', 'options']
     search_fields = ['product__name', 'notes', 'movement_type']
-    filterset_fields = ['product', 'warehouse', 'movement_type']
+    filterset_fields = ['product', 'movement_type']
 
     @action(detail=False, methods=['post'], url_path='adjust')
     def adjust(self, request):
         product_id = request.data.get('product')
-        warehouse_id = request.data.get('warehouse')
         delta = request.data.get('base_quantity_delta')
         reason = request.data.get('reason')
         product = Product.objects.filter(pk=product_id).first()
-        from api.models.data.warehouse import Warehouse
-        warehouse = Warehouse.objects.filter(pk=warehouse_id).first() if warehouse_id else get_default_warehouse()
+        warehouse = get_default_warehouse()
         if not product:
             return Response({'detail': 'Product required'}, status=status.HTTP_400_BAD_REQUEST)
         movement = adjust_stock(
@@ -156,31 +146,16 @@ class StockMovementViewSet(DataRootViewSet):
 
     @action(detail=False, methods=['post'], url_path='transfer')
     def transfer(self, request):
-        product = Product.objects.filter(pk=request.data.get('product')).first()
-        packaging = ProductPackaging.objects.filter(pk=request.data.get('packaging')).first()
-        from api.models.data.warehouse import Warehouse
-        src = Warehouse.objects.filter(pk=request.data.get('from_warehouse')).first()
-        dst = Warehouse.objects.filter(pk=request.data.get('to_warehouse')).first()
-        qty = request.data.get('quantity')
-        if not all([product, packaging, src, dst, qty]):
-            return Response({'detail': 'Missing fields'}, status=status.HTTP_400_BAD_REQUEST)
-        movement = transfer_stock(
-            product=product,
-            from_warehouse=src,
-            to_warehouse=dst,
-            packaging=packaging,
-            quantity=qty,
-            user=request.user,
-            notes=request.data.get('notes'),
+        return Response(
+            {'detail': 'Warehouse transfers are disabled — inventory is single-location.'},
+            status=status.HTTP_400_BAD_REQUEST,
         )
-        return Response(StockMovementSerializer(movement).data)
 
     @action(detail=False, methods=['post'], url_path='open-package')
     def open_pkg(self, request):
         product = Product.objects.filter(pk=request.data.get('product')).first()
         packaging = ProductPackaging.objects.filter(pk=request.data.get('packaging')).first()
-        from api.models.data.warehouse import Warehouse
-        warehouse = Warehouse.objects.filter(pk=request.data.get('warehouse')).first() or get_default_warehouse()
+        warehouse = get_default_warehouse()
         movement = open_package(
             product=product,
             warehouse=warehouse,

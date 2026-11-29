@@ -198,10 +198,6 @@ class ProductSerializer(DataRootSerializer):
         from api.models.data.inventory_ledger import InventoryBalance
 
         qs = InventoryBalance.objects.filter(product_id=obj.pk)
-        request = self.context.get('request')
-        warehouse = request.query_params.get('warehouse') if request else None
-        if warehouse:
-            qs = qs.filter(warehouse_id=warehouse)
         return qs.aggregate(total=Sum('quantity_on_hand'))['total'] or 0
 
     def validate(self, attrs):

@@ -312,32 +312,6 @@ export function PurchaseFormContent({
 
             <FormField
               control={control}
-              name="warehouse"
-              render={({ field }) => (
-                <FormItem className="flex min-w-[200px] flex-1 flex-col gap-1.5 basis-[200px]">
-                  <FormLabel className="line-clamp-2 text-sm font-medium leading-snug">
-                    {t('purchases.warehouse', 'Warehouse')} *
-                  </FormLabel>
-                  <FormControl>
-                    <Autocomplete
-                      endpoint="warehouses"
-                      pageSize={30}
-                      value={field.value}
-                      onChange={(value) => field.onChange(value?.toString() || '')}
-                      placeholder={t('purchases.selectWarehouse', 'Select warehouse')}
-                      searchPlaceholder={t('common.search')}
-                      getOptionLabel={(wh) => wh.name || t('common.notAvailable')}
-                      getOptionValue={(wh) => wh.id.toString()}
-                      className="h-10 w-full"
-                    />
-                  </FormControl>
-                  <FormMessage className="min-h-4 text-xs" />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={control}
               name="currency"
               render={({ field }) => (
                 <FormItem className="flex min-w-[180px] flex-1 flex-col gap-1.5 basis-[180px]">

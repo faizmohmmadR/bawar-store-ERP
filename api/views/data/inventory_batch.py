@@ -315,12 +315,11 @@ class StockAdjustmentViewSet(DataRootViewSet):
         """
         Record damaged finished goods from sellable stock.
 
-        Body: product, warehouse (optional), packaging (optional),
+        Body: product, packaging (optional),
         quantity and/or base_quantity, reason, notes, adjustment_date.
         """
         from api.models.data.products import Product
         from api.models.data.product_packaging import ProductPackaging
-        from api.models.data.warehouse import Warehouse
         from api.serializers.data.inventory_batch import RecordDamagedStockSerializer
         from api.services.inventory.damage import record_damaged_stock
         from api.services.inventory.engine import get_default_warehouse
@@ -333,13 +332,7 @@ class StockAdjustmentViewSet(DataRootViewSet):
         if not product:
             return Response({'product': 'Product not found.'}, status=400)
 
-        warehouse = None
-        if data.get('warehouse'):
-            warehouse = Warehouse.objects.filter(pk=data['warehouse']).first()
-            if not warehouse:
-                return Response({'warehouse': 'Warehouse not found.'}, status=400)
-        else:
-            warehouse = get_default_warehouse()
+        warehouse = get_default_warehouse()
 
         packaging = None
         if data.get('packaging'):
@@ -372,12 +365,11 @@ class StockAdjustmentViewSet(DataRootViewSet):
         """
         Write off expired finished goods from expired lots (FEFO-safe).
 
-        Body: product, warehouse (optional), packaging (optional), lot (optional),
+        Body: product, packaging (optional), lot (optional),
         quantity and/or base_quantity, reason, notes, adjustment_date, as_of.
         """
         from api.models.data.products import Product
         from api.models.data.product_packaging import ProductPackaging
-        from api.models.data.warehouse import Warehouse
         from api.models.data.inventory_ledger import InventoryLot
         from api.serializers.data.inventory_batch import RecordExpiredStockSerializer
         from api.services.inventory.expiry import record_expired_stock
@@ -391,13 +383,7 @@ class StockAdjustmentViewSet(DataRootViewSet):
         if not product:
             return Response({'product': 'Product not found.'}, status=400)
 
-        warehouse = None
-        if data.get('warehouse'):
-            warehouse = Warehouse.objects.filter(pk=data['warehouse']).first()
-            if not warehouse:
-                return Response({'warehouse': 'Warehouse not found.'}, status=400)
-        else:
-            warehouse = get_default_warehouse()
+        warehouse = get_default_warehouse()
 
         packaging = None
         if data.get('packaging'):

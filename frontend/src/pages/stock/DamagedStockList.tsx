@@ -15,8 +15,6 @@ type DamagedAdjustment = {
   id: number;
   product?: number | null;
   product_name?: string | null;
-  warehouse?: number | null;
-  warehouse_name?: string | null;
   quantity_change?: number | string;
   quantity_before?: number | string;
   quantity_after?: number | string;
@@ -69,12 +67,6 @@ const DamagedStockList = () => {
           {value || '—'}
         </span>
       ),
-    },
-    {
-      key: 'warehouse_name',
-      title: t('stock.warehouse', 'Warehouse'),
-      width: '9rem',
-      render: (value) => value || '—',
     },
     {
       key: 'quantity_change',

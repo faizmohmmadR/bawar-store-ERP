@@ -18,7 +18,6 @@ from api.views.data.inventory_batch import (
     StockAdjustmentViewSet,
 )
 from api.views.data.uom import UnitCategoryViewSet, UnitOfMeasureViewSet
-from api.views.data.warehouse import WarehouseViewSet
 from api.views.data.inventory_ledger import InventoryBalanceViewSet, StockMovementViewSet
 from api.views.data.purchases import PurchaseViewSet, PurchaseItemViewSet
 
@@ -69,7 +68,6 @@ router.register(r'employee-leaves', EmployeeLeaveViewSet, basename='employee-lea
 
 router.register(r'unit-categories', UnitCategoryViewSet, basename='unit-category')
 router.register(r'units-of-measure', UnitOfMeasureViewSet, basename='unit-of-measure')
-router.register(r'warehouses', WarehouseViewSet, basename='warehouse')
 router.register(r'products', ProductViewSet, basename='product')
 router.register(r'product-packagings', ProductPackagingViewSet, basename='product-packaging')
 router.register(r'product-categories', ProductCategoryViewSet, basename='product-category')

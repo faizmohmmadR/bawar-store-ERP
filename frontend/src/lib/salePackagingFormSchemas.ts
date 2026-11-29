@@ -22,7 +22,6 @@ export const createSalePackagingFormSchema = (t: TranslateFn) => {
   return z
     .object({
       customer: z.string().optional(),
-      warehouse: requiredString(messages.required),
       sale_date: requiredString(messages.required),
       currency: requiredString(messages.required),
       status: z.enum(['draft', 'confirmed', 'shipped', 'delivered', 'invoiced', 'cancelled']),
@@ -82,7 +81,6 @@ export type SalePackagingFormValues = z.infer<ReturnType<typeof createSalePackag
 
 export const defaultSalePackagingFormValues = (): SalePackagingFormValues => ({
   customer: '',
-  warehouse: '',
   sale_date: new Date().toISOString().slice(0, 10),
   currency: '1',
   status: 'confirmed',
@@ -96,7 +94,6 @@ export const saleToPackagingFormValues = (sale: Sale): SalePackagingFormValues =
   const lines = sale.sales_items || sale.items || [];
   return {
     customer: sale.customer ? String(sale.customer) : '',
-    warehouse: String((sale as { warehouse?: number }).warehouse || ''),
     sale_date: sale.sale_date ? String(sale.sale_date).slice(0, 10) : '',
     currency: resolveCurrencyId(sale),
     status: (sale.status as SalePackagingFormValues['status']) || 'confirmed',
@@ -158,7 +155,6 @@ export const salePackagingFormToPayload = (data: SalePackagingFormValues) => {
     customer: data.customer ? Number(data.customer) : null,
     vendor: null,
     employee: null,
-    warehouse: Number(data.warehouse),
     sale_date: toSaleDateTime(data.sale_date),
     currency: toCurrencyFkId(data.currency),
     status: data.status || 'confirmed',

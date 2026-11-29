@@ -14,18 +14,15 @@ class StockViewSet(DataRootViewSet):
     permission_module = 'stock'
     queryset = Stock.objects.select_related('product', 'warehouse').all().order_by('-id')
     serializer_class = StockSerializer
-    filterset_fields = ['product', 'condition', 'warehouse']
+    filterset_fields = ['product', 'condition']
     search_fields = ['product__name', 'product__barcode', 'product__sku', 'notes']
 
     @action(detail=False, methods=['get'], url_path='balances')
     def balances(self, request):
         qs = InventoryBalance.objects.select_related('product', 'warehouse').all()
         product = request.query_params.get('product')
-        warehouse = request.query_params.get('warehouse')
         if product:
             qs = qs.filter(product_id=product)
-        if warehouse:
-            qs = qs.filter(warehouse_id=warehouse)
         page = self.paginate_queryset(qs)
         ser = InventoryBalanceSerializer(page or qs, many=True, context={'request': request})
         if page is not None:

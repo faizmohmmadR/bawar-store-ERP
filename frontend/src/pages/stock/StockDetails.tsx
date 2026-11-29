@@ -1,5 +1,5 @@
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Package, Warehouse } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Package } from 'lucide-react';
 import { ReloadIcon } from '@radix-ui/react-icons';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -29,20 +29,18 @@ const StockDetails = () => {
   });
 
   const productId = balance?.product ? String(balance.product) : '';
-  const warehouseId = balance?.warehouse ? String(balance.warehouse) : '';
   const lotRows = (balance?.lots || []).filter((row) => Number(row.quantity_on_hand) !== 0 || row.lot);
 
   const { data: movementsData, isLoading: movementsLoading } = useFetchObjects<{
     results?: StockMovement[];
   } | StockMovement[]>({
-    queryKey: ['stock-movements', productId, warehouseId],
+    queryKey: ['stock-movements', productId],
     endpoint: 'stock-movements/',
     params: {
       product: productId,
-      warehouse: warehouseId,
       page_size: 50,
     },
-    enabled: Boolean(productId && warehouseId),
+    enabled: Boolean(productId),
   });
 
   const movements: StockMovement[] = Array.isArray(movementsData)
@@ -103,10 +101,8 @@ const StockDetails = () => {
             <h1 className="break-words text-xl font-semibold tracking-tight sm:text-2xl">
               {product?.name || `#${balance.product}`}
             </h1>
-            <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
-              <Warehouse className="h-3.5 w-3.5" />
-              {balance.warehouse_name || '—'}
-              {uom ? ` · ${t('products.baseUom', 'Base')}: ${uom}` : ''}
+            <p className="text-sm text-muted-foreground">
+              {uom ? `${t('products.baseUom', 'Base')}: ${uom}` : ''}
             </p>
           </div>
         </div>

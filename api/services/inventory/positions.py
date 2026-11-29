@@ -1,4 +1,4 @@
-"""Warehouse stock positions: one logical row per product × warehouse."""
+"""Stock positions: one logical row per product (single inventory location)."""
 from __future__ import annotations
 
 from collections import defaultdict
@@ -10,9 +10,9 @@ from api.services.uom.conversion import d, quantize
 
 def aggregate_balance_positions(queryset):
     """
-    Collapse lot-level InventoryBalance rows into product×warehouse positions.
+    Collapse lot-level InventoryBalance rows into one position per product.
 
-    Returns a list of dicts ready for API serialization (sorted by product name).
+    Returns a list of dicts ready for API serialization (sorted by alert, then name).
     """
     balances = list(
         queryset.select_related('product', 'product__base_uom', 'warehouse')
@@ -23,7 +23,7 @@ def aggregate_balance_positions(queryset):
 
     grouped = defaultdict(list)
     for balance in balances:
-        grouped[(balance.product_id, balance.warehouse_id)].append(balance)
+        grouped[balance.product_id].append(balance)
 
     def _alert_rank(on_hand: Decimal, product) -> int:
         """Lower = show first: out → critical → reorder → ok."""
@@ -38,9 +38,8 @@ def aggregate_balance_positions(queryset):
         return 3
 
     positions = []
-    for (product_id, warehouse_id), rows in grouped.items():
+    for product_id, rows in grouped.items():
         product = rows[0].product
-        warehouse = rows[0].warehouse
         on_hand = sum((d(r.quantity_on_hand) for r in rows), Decimal('0'))
         reserved = sum((d(r.quantity_reserved) for r in rows), Decimal('0'))
         value_sum = sum(
@@ -55,7 +54,7 @@ def aggregate_balance_positions(queryset):
         positions.append({
             'id': max(r.id for r in rows),
             'product': product_id,
-            'warehouse': warehouse_id,
+            'warehouse': None,
             'lot': None,
             'lot_count': len(rows),
             'quantity_on_hand': on_hand,
@@ -63,12 +62,11 @@ def aggregate_balance_positions(queryset):
             'quantity_available': on_hand - reserved,
             'average_cost': avg_cost,
             'product_obj': product,
-            'warehouse_obj': warehouse,
+            'warehouse_obj': None,
             'packaging_breakdown': packaging_breakdown(on_hand, packs),
             'alert_rank': _alert_rank(on_hand, product),
         })
 
-    # Low / critical / empty stock first (when reorder or min stock is active), then name.
     positions.sort(
         key=lambda p: (p['alert_rank'], (p['product_obj'].name or '').lower()),
     )
@@ -81,14 +79,12 @@ def serialize_position(position, request=None):
     return {
         'id': position['id'],
         'product': position['product'],
-        'warehouse': position['warehouse'],
         'lot': None,
         'lot_count': position['lot_count'],
         'quantity_on_hand': str(position['quantity_on_hand']),
         'quantity_reserved': str(position['quantity_reserved']),
         'quantity_available': str(position['quantity_available']),
         'average_cost': str(position['average_cost']),
-        'warehouse_name': position['warehouse_obj'].name,
         'product_details': serialize_product(position['product_obj'], request),
         'packaging_breakdown': [
             {

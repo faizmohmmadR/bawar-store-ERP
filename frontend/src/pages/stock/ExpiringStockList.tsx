@@ -95,7 +95,6 @@ const ExpiringStockList = () => {
     if (!(qty > 0)) return;
     handleAdd({
       product: writeOffTarget.product,
-      warehouse: writeOffTarget.warehouse,
       lot: writeOffTarget.lot || undefined,
       base_quantity: qty,
       reason: writeOffNotes.trim() || 'Expired product write-off',
@@ -141,12 +140,6 @@ const ExpiringStockList = () => {
             </div>
           );
         },
-      },
-      {
-        key: 'warehouse_name',
-        title: t('stock.warehouse', 'Warehouse'),
-        width: '9rem',
-        render: (value) => value || '—',
       },
       {
         key: 'purchase_invoice',

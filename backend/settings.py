@@ -150,6 +150,10 @@ if DB_ENGINE == "mysql":
         }
     }
 
+    # MySQL cannot create UniqueConstraint(..., condition=...). Those rules are
+    # enforced in model.clean() / services instead (cash register/session/txn).
+    SILENCED_SYSTEM_CHECKS = ["models.W036"]
+
 else:
 
     DATABASES = {

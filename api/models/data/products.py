@@ -94,10 +94,11 @@ class Product(BaseModel):
     class Meta:
         ordering = ['name']
         constraints = [
+            # Plain UNIQUE: MySQL/SQLite/Postgres all allow multiple NULLs, so this
+            # matches the old "unique when barcode is set" rule without a partial index.
             models.UniqueConstraint(
                 fields=['barcode'],
                 name='uniq_product_barcode',
-                condition=models.Q(barcode__isnull=False),
             ),
         ]
 

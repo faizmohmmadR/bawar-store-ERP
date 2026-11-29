@@ -23,7 +23,6 @@ const StockList = () => {
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
   const [productFilter, setProductFilter] = useState('');
-  const [warehouseFilter, setWarehouseFilter] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);
 
@@ -37,7 +36,6 @@ const StockList = () => {
       pageSize.toString(),
       searchTerm,
       productFilter,
-      warehouseFilter,
     ],
     endpoint: 'inventory-balances/',
     params: {
@@ -46,7 +44,6 @@ const StockList = () => {
       search: searchTerm,
       aggregate: true,
       ...(productFilter && { product: productFilter }),
-      ...(warehouseFilter && { warehouse: warehouseFilter }),
     },
   });
 
@@ -85,15 +82,6 @@ const StockList = () => {
           </div>
         );
       },
-    },
-    {
-      key: 'warehouse_name',
-      title: t('stock.warehouse', 'Warehouse'),
-      width: '9rem',
-      className: 'max-w-[9rem]',
-      render: (value) => (
-        <span className="block truncate" title={value || '—'}>{value || '—'}</span>
-      ),
     },
     {
       key: 'quantity_on_hand',
@@ -185,7 +173,7 @@ const StockList = () => {
         title={t('stock.title', 'Stock')}
         subtitle={t(
           'stock.manageInventoryBalances',
-          'One on-hand row per product and warehouse (lots are combined)',
+          'On-hand balances by product (base units; lots combined)',
         )}
         icon={<Package className="h-5 w-5" />}
         headerActions={
@@ -211,26 +199,6 @@ const StockList = () => {
           setCurrentPage(1);
         }}
         customFilters={[
-          {
-            key: 'warehouse',
-            label: t('stock.warehouse', 'Warehouse'),
-            width: 'sm:w-48',
-            component: (
-              <Autocomplete
-                variant="filter"
-                endpoint="warehouses"
-                value={warehouseFilter}
-                onChange={(value) => {
-                  setWarehouseFilter(value?.toString() || '');
-                  setCurrentPage(1);
-                }}
-                placeholder={t('stock.allWarehouses', 'All warehouses')}
-                getOptionLabel={(wh) => wh.name}
-                getOptionValue={(wh) => wh.id.toString()}
-                className="h-9 w-full"
-              />
-            ),
-          },
           {
             key: 'product',
             label: t('stock.product', 'Product'),
@@ -271,11 +239,10 @@ const StockList = () => {
             ),
           },
         ]}
-        customFilterValues={{ warehouse: warehouseFilter, product: productFilter }}
-        showClearFilters={Boolean(warehouseFilter || productFilter || searchTerm)}
+        customFilterValues={{ product: productFilter }}
+        showClearFilters={Boolean(productFilter || searchTerm)}
         clearFiltersLabel={t('common.clearFilters', 'Clear filters')}
         onClearFilters={() => {
-          setWarehouseFilter('');
           setProductFilter('');
           setSearchTerm('');
           setCurrentPage(1);

@@ -137,7 +137,6 @@ export function SaleFormContent({
   const currency = useWatch({ control, name: 'currency' }) ?? '';
   const saleDate = useWatch({ control, name: 'sale_date' }) ?? '';
   const discount = useWatch({ control, name: 'discount' }) ?? 0;
-  const warehouse = useWatch({ control, name: 'warehouse' }) ?? '';
   const { errors } = useFormState({ control });
 
   const currencySymbol = resolveCurrencySymbol(currency || AFN);
@@ -255,29 +254,6 @@ export function SaleFormContent({
                       placeholder={t('sales.selectCustomerOptional', 'Select customer (optional)')}
                       getOptionLabel={(c) => c.name || t('common.notAvailable')}
                       getOptionValue={(c) => c.id.toString()}
-                      className="h-10 w-full"
-                    />
-                  </FormControl>
-                  <FormMessage className="text-xs" />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={control}
-              name="warehouse"
-              render={({ field }) => (
-                <FormItem className="flex min-w-0 flex-col gap-1.5">
-                  <FormLabel>{t('purchases.warehouse', 'Warehouse')} *</FormLabel>
-                  <FormControl>
-                    <Autocomplete
-                      endpoint="warehouses"
-                      pageSize={30}
-                      value={field.value}
-                      onChange={(value) => field.onChange(value?.toString() || '')}
-                      placeholder={t('purchases.selectWarehouse', 'Select warehouse')}
-                      getOptionLabel={(wh) => wh.name}
-                      getOptionValue={(wh) => wh.id.toString()}
                       className="h-10 w-full"
                     />
                   </FormControl>
@@ -427,7 +403,6 @@ export function SaleFormContent({
                         items={items}
                         fieldsLength={fields.length}
                         currencySymbol={currencySymbol}
-                        warehouseId={warehouse}
                         insert={insert}
                         move={move}
                         remove={remove}
@@ -560,7 +535,6 @@ function SaleLineRow({
   items,
   fieldsLength,
   currencySymbol,
-  warehouseId,
   insert,
   move,
   remove,
@@ -572,7 +546,6 @@ function SaleLineRow({
   items: SalePackagingFormValues['items'];
   fieldsLength: number;
   currencySymbol: string;
-  warehouseId: string;
   insert: (index: number, value: ReturnType<typeof defaultSalePackagingItem>) => void;
   move: (from: number, to: number) => void;
   remove: (index: number) => void;
@@ -583,9 +556,8 @@ function SaleLineRow({
   const lineTotal = (Number(item?.quantity) || 0) * (Number(item?.sell_price) || 0);
 
   const { data: productDetail } = useFetchObjects<ProductOption>({
-    queryKey: ['product-for-sale-line', item?.product || '', warehouseId || ''],
+    queryKey: ['product-for-sale-line', item?.product || ''],
     endpoint: item?.product ? `products/${item.product}/` : 'products/',
-    params: warehouseId ? { warehouse: warehouseId } : undefined,
     enabled: Boolean(item?.product),
   });
 
@@ -670,7 +642,6 @@ function SaleLineRow({
                   endpoint="products"
                   queryParams={{
                     is_active: true,
-                    ...(warehouseId ? { warehouse: warehouseId } : {}),
                   }}
                   pageSize={30}
                   dropdownMinWidth={400}

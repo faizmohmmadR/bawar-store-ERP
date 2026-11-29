@@ -96,12 +96,6 @@ TRASH_REGISTRY = {
         'display': lambda o: o.invoice_number or f'Purchase #{o.pk}',
         'module': 'purchases',
     },
-    'warehouses': {
-        'model': 'api.Warehouse',
-        'label': 'Warehouse',
-        'display': lambda o: o.name,
-        'module': 'warehouses',
-    },
     'employee-overtime-entries': {
         'model': 'api.EmployeeOvertimeEntry',
         'label': 'Overtime entry',

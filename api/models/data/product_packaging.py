@@ -57,10 +57,10 @@ class ProductPackaging(BaseModel):
                 fields=['product', 'name'],
                 name='uniq_product_packaging_name',
             ),
+            # Plain UNIQUE allows multiple NULLs on MySQL (no partial-index support).
             models.UniqueConstraint(
                 fields=['barcode'],
                 name='uniq_product_packaging_barcode',
-                condition=models.Q(barcode__isnull=False),
             ),
         ]
 

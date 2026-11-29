@@ -54,6 +54,13 @@ class CashRegister(BaseModel):
             raise ValidationError(
                 {'linked_cash_account': 'Linked account should be a cash/bank/sarafi asset (10xx).'},
             )
+        # MySQL cannot enforce the partial unique below — guard in app code.
+        if self.is_active and self.deleted_at is None:
+            qs = CashRegister.objects.filter(is_active=True, deleted_at__isnull=True)
+            if self.pk:
+                qs = qs.exclude(pk=self.pk)
+            if qs.exists():
+                raise ValidationError({'is_active': 'Only one active cash register is allowed.'})
 
 
 class CashSession(BaseModel):
@@ -120,6 +127,21 @@ class CashSession(BaseModel):
     @property
     def is_open(self):
         return self.status == self.STATUS_OPEN
+
+    def clean(self):
+        # MySQL cannot enforce the partial unique below — guard in app code.
+        if self.status == self.STATUS_OPEN and self.deleted_at is None and self.cash_register_id:
+            qs = CashSession.objects.filter(
+                cash_register_id=self.cash_register_id,
+                status=self.STATUS_OPEN,
+                deleted_at__isnull=True,
+            )
+            if self.pk:
+                qs = qs.exclude(pk=self.pk)
+            if qs.exists():
+                raise ValidationError(
+                    {'status': 'An open cash session already exists for this register.'},
+                )
 
 
 class CashTransaction(BaseModel):
@@ -244,6 +266,26 @@ class CashTransaction(BaseModel):
     def clean(self):
         if self.amount is not None and self.amount <= 0:
             raise ValidationError({'amount': 'Amount must be positive.'})
+        # MySQL cannot enforce the partial unique below — guard in app code.
+        if (
+            self.status == self.STATUS_POSTED
+            and self.deleted_at is None
+            and self.content_type_id
+            and self.object_id
+        ):
+            qs = CashTransaction.objects.filter(
+                content_type_id=self.content_type_id,
+                object_id=self.object_id,
+                category=self.category,
+                status=self.STATUS_POSTED,
+                deleted_at__isnull=True,
+            )
+            if self.pk:
+                qs = qs.exclude(pk=self.pk)
+            if qs.exists():
+                raise ValidationError(
+                    {'category': 'A posted cash transaction already exists for this source.'},
+                )
 
 
 class CashCountLine(BaseModel):

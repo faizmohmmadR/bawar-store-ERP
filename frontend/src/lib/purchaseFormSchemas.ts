@@ -40,7 +40,6 @@ export const createPurchaseFormSchema = (t: TranslateFn) => {
   return z
     .object({
       vendor: requiredString(messages.required),
-      warehouse: requiredString(messages.required),
       bill_number: z.string().optional(),
       purchase_date: requiredString(messages.required),
       currency: requiredString(messages.required),
@@ -156,7 +155,6 @@ export type PurchaseFormValues = z.infer<ReturnType<typeof createPurchaseFormSch
 
 export const defaultPurchaseFormValues = (): PurchaseFormValues => ({
   vendor: '',
-  warehouse: '',
   bill_number: '',
   purchase_date: new Date().toISOString().slice(0, 10),
   currency: '1',
@@ -190,7 +188,6 @@ export const purchaseToFormValues = (purchase: Purchase): PurchaseFormValues => 
 
   return {
     vendor: String(purchase.vendor || ''),
-    warehouse: String(purchase.warehouse || ''),
     bill_number: purchase.bill_number || '',
     purchase_date: purchase.purchase_date ? purchase.purchase_date.slice(0, 10) : '',
     currency: resolveCurrencyId(purchase),
@@ -258,7 +255,6 @@ export const purchaseFormToAddPayload = (data: PurchaseFormValues) => {
   return {
     transaction_type: 'paid',
     vendor: Number(data.vendor),
-    warehouse: Number(data.warehouse),
     bill_number: data.bill_number || null,
     purchase_date: toPurchaseDateTime(data.purchase_date),
     currency: currencyId,
